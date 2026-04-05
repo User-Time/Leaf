@@ -5,7 +5,7 @@
 
 # Usage:
 # upstreamCommit --paper HASH --purpur HASH --leaves HASH
-# flag: --paper HASH - (Optional) the commit hash to use for comparing commits between paper (PaperMC/Paper/compare/HASH...HEAD)
+# flag: --paper HASH - (Optional) the commit hash to use for comparing commits between paper (User-Time/Paper/compare/HASH...HEAD)
 # flag: --purpur HASH - the commit hash to use for comparing commits between purpur (PurpurMC/Purpur/compare/HASH...HEAD)
 # flag: --leaves HASH - the commit hash to use for comparing commits between leaves (LeavesMC/Leaves/compare/HASH...HEAD)
 
@@ -53,7 +53,7 @@ logsuffix=""
 # Paper updates
 if [ -n "$paperHash" ]; then
     newHash=$(git diff gradle.properties | awk '/^+paperCommit =/{print $NF}')
-    paper=$(getCommits "PaperMC/Paper" "$paperHash" $(echo $newHash | grep . -q && echo $newHash || echo "ver/1.21.11")) # Update this on every version update
+    paper=$(getCommits "User-Time/Paper" "$paperHash" $(echo $newHash | grep . -q && echo $newHash || echo "ver/26.1")) # Update this on every version update
 
     # Updates found
     if [ -n "$paper" ]; then
@@ -64,7 +64,7 @@ fi
 
 # Purpur updates
 if [ -n "$purpurHash" ]; then
-    purpur=$(getCommits "PurpurMC/Purpur" "$purpurHash" "ver/1.21.11") # Update this on every version update
+    purpur=$(getCommits "PurpurMC/Purpur" "$purpurHash" "ver/26.1") # Update this on every version update
 
     # Updates found
     if [ -n "$purpur" ]; then
