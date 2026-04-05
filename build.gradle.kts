@@ -15,7 +15,7 @@ subprojects {
 
     extensions.configure<JavaPluginExtension> {
         toolchain {
-            languageVersion = JavaLanguageVersion.of(21)
+            languageVersion = JavaLanguageVersion.of(25)
         }
     }
 
@@ -27,7 +27,7 @@ subprojects {
 
     tasks.withType<JavaCompile>().configureEach {
         options.encoding = Charsets.UTF_8.name()
-        options.release = 21
+        options.release = 25
         options.isFork = true
         options.compilerArgs.addAll(listOf("-Xlint:-deprecation", "-Xlint:-removal"))
     }
@@ -59,6 +59,7 @@ subprojects {
 
 paperweight {
     upstreams.paper {
+        repo = providers.gradleProperty("paperRepo").orElse(github("PaperMC", "Paper"))
         ref = providers.gradleProperty("paperCommit")
 
         patchFile {
